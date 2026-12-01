@@ -1,143 +1,177 @@
-from pathlib import Path
-from urllib.parse import quote
-from zipfile import ZipFile, ZIP_DEFLATED
-
-account = "medaminesalhi"
-github = f"https://github.com/{account}"
-linkedin = "https://www.linkedin.com/in/mohamed-amine-salhi-429a52248/"
-email = "salhiamine.contact@gmail.com"
-
-
-def banner(background, grid, title, subtitle):
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 182">
-  <title>Mohamed Amine Salhi — Data Engineering, DevOps, MLOps and Agentic AI</title>
-  <defs>
-    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
-      <path d="M28 0H0V28" fill="none" stroke="{grid}" stroke-width="1"/>
-    </pattern>
-    <clipPath id="frame"><rect x="1" y="1" width="958" height="180" rx="14"/></clipPath>
-  </defs>
-  <g clip-path="url(#frame)">
-    <rect width="960" height="182" fill="{background}"/>
-    <rect width="960" height="182" fill="url(#grid)"/>
-  </g>
-  <rect x="1" y="1" width="958" height="180" rx="14" fill="none" stroke="{grid}"/>
-  <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
-    <text x="480" y="84" font-size="48" font-weight="700" fill="{title}">Mohamed Amine Salhi</text>
-    <path d="M432 103h96" stroke="{title}" stroke-width="2"/>
-    <text x="480" y="137" font-size="15" letter-spacing="2" fill="{subtitle}">DATA ENGINEERING · DEVOPS · MLOPS · AGENTIC AI</text>
-  </g>
-</svg>"""
-
-
-def badge(name, color, logo=None):
-    url = f"https://img.shields.io/badge/{quote(name, safe='')}-{color}?style=flat-square"
-    if logo:
-        url += f"&logo={logo}&logoColor=white"
-    return f"![{name}]({url})"
-
-
-stack = {
-    "Languages & analysis": [
-        ("Python", "3776AB", "python"), ("SQL", "334155"),
-        ("pandas", "150458", "pandas"), ("Jupyter", "A94914", "jupyter"),
-    ],
-    "Data engineering": [
-        ("PySpark", "A44413", "apachespark"), ("Airflow", "14758A", "apacheairflow"),
-        ("DuckDB", "363636", "duckdb"), ("Hadoop", "17647D", "apachehadoop"),
-    ],
-    "Lakehouse & storage": [
-        ("Apache Iceberg", "246484"), ("Delta Lake", "075985"),
-        ("Parquet", "216E78"), ("PostgreSQL", "4169A1", "postgresql"),
-    ],
-    "DevOps & infrastructure": [
-        ("Docker", "1469AA", "docker"), ("Kubernetes", "326CE5", "kubernetes"),
-        ("Ansible", "252525", "ansible"), ("Vagrant", "1858CA", "vagrant"),
-    ],
-    "MLOps & observability": [
-        ("DVC", "6547A5", "dvc"), ("MLflow", "176599", "mlflow"),
-        ("Prometheus", "B83A27", "prometheus"), ("Grafana", "984700", "grafana"),
-    ],
-}
-
-rows = "\n".join(
-    f"| **{area}** | {' '.join(badge(*tool) for tool in tools)} |"
-    for area, tools in stack.items()
-)
-
-readme = f"""<p align="center">
+<!-- Profile README: upload this Markdown file and the assets directory together. -->
+<p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
-    <img src="./assets/banner-light.svg" width="100%" alt="Mohamed Amine Salhi · Data Engineering · DevOps · MLOps · Agentic AI">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+    <img src="./assets/header-light.svg" width="100%" alt="Mohamed Amine Salhi | Data Engineering · DevOps · MLOps · Agentic AI">
   </picture>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username={account}&amp;label=Profile%20views&amp;color=2457C5&amp;style=flat-square" alt="Profile views">
+  <a href="https://github.com/medaminesalhi"><img src="https://komarev.com/ghpvc/?username=medaminesalhi&amp;label=PROFILE%20VIEWS&amp;color=2878b5&amp;style=flat-square" alt="Profile views"></a>
+  <a href="https://github.com/medaminesalhi?tab=followers"><img src="https://img.shields.io/github/followers/medaminesalhi?style=flat-square&amp;logo=github&amp;label=Followers&amp;color=2878b5" alt="GitHub followers"></a>
+  <a href="https://github.com/medaminesalhi?tab=repositories"><img src="https://img.shields.io/github/stars/medaminesalhi?affiliations=OWNER&amp;style=flat-square&amp;logo=github&amp;label=Stars&amp;color=087f85" alt="GitHub stars"></a>
 </p>
 
-## ✦ About me
-
-I’m a final-year **Data Engineering** student at the **Faculté des Sciences de Sfax, Université de Sfax**, in Tunisia. I build pipelines for data that changes over time. In my healthcare projects, that means tracing a curated record back to its source and deciding which version of a case to keep when a new quarterly report arrives.
-
-I also work on **DevOps and MLOps**. I use Ansible to reproduce infrastructure and workload traces to study when Kubernetes needs more capacity. My interest in **agentic AI** is data governance: I’m exploring how an agent could recommend access based on policy, explain its reasoning, and leave approval with the data owner.
-
-**I’m seeking a six-month final-year internship (PFE) starting in February 2027**, focused on data engineering, DevOps, or MLOps.
-
-[{badge("Email", "31547B", "gmail")}](mailto:{email})
-[{badge("LinkedIn", "0A66C2")}]({linkedin})
-
-## ✦ Technology stack
-
-| Area | Technologies |
-| :--- | :--- |
-{rows}
-
-## ✦ Selected projects
-
-### MediGovern AI · Data quality and governance
-
-A drug safety case can appear in more than one quarterly FDA release. I built a Delta Lake pipeline that preserves report history and maintains one current record per case. Across three quarterly loads, it consolidated **1.17 million cases**. Data quality checks also flagged drug records without a matching case report.
-
-`Python` · `Delta Lake` · `DuckDB` · `PyArrow` · `SeaweedFS`
-
-### [Medical Data Lakehouse]({github}/Data_Lakehouse_medical) · Healthcare analytics
-
-I combined synthetic patient, encounter, and observation records from PostgreSQL, CSV, and JSONL. Airflow coordinates incremental loads, while PySpark validates the incoming data and writes Iceberg tables for SQL analysis.
-
-`PySpark` · `Apache Iceberg` · `Airflow` · `PostgreSQL` · `Docker`
-
-### [KubeScale AI]({github}/Kubescale-AI) · Predictive autoscaling
-
-Can a CPU forecast give Kubernetes enough time to start a pod before demand peaks? I use Bitbrains and Alibaba workload traces to investigate that question. I measure underprediction during peaks separately because average error can hide the spikes that matter for scaling.
-
-`Python` · `Kubernetes` · `DVC` · `Prometheus` · `Ansible`
-
-### Infrastructure labs
-
-| Project | What to explore |
-| :--- | :--- |
-| [Big Data Analytics Architecture Lab]({github}/Big-Data-Analytics-Architecture-Lab) | Ansible roles for a three-VM Hadoop cluster and a service map showing how HDFS, YARN, Hive, HBase, and ZooKeeper fit together. |
-| [Secure Multisite Infrastructure]({github}/secure-multisite-ha-infrastructure) | Two lab networks connected over IPsec, with HAProxy and Keepalived sharing a virtual IP in front of a MySQL-backed application. |
+<p align="center">
+  <a href="mailto:salhiamine.contact@gmail.com"><img src="./assets/icons/gmail.svg" width="30" alt="Email"></a>&nbsp;&nbsp;
+  <a href="https://www.linkedin.com/in/mohamed-amine-salhi-429a52248/"><img src="./assets/icons/linkedin.svg" width="30" alt="LinkedIn"></a>&nbsp;&nbsp;
+  <a href="https://github.com/medaminesalhi"><img src="./assets/icons/github.svg" width="30" alt="GitHub"></a>
+</p>
 
 ---
 
-[Repositories]({github}?tab=repositories) · [Pull requests](https://github.com/search?q=is%3Apr+author%3A{account}&type=pullrequests) · [Code reviews](https://github.com/search?q=is%3Apr+reviewed-by%3A{account}&type=pullrequests)
-"""
+## ✦ About me
 
-output = Path("medaminesalhi-profile.zip")
-files = {
-    "README.md": readme,
-    "assets/banner-light.svg": banner("#FAFCFF", "#DEE7F2", "#2457C5", "#405575"),
-    "assets/banner-dark.svg": banner("#101822", "#253448", "#84AFFF", "#BED0E6"),
-}
+I'm a **final-year Data Engineering student** at the Faculty of Sciences of Sfax, University of Sfax, Tunisia. I enjoy working at the intersection of **Data Engineering, DevOps, MLOps and Artificial Intelligence**, with a particular interest in **Agentic AI** and intelligent cloud-native systems.
 
-with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
-    for name, content in files.items():
-        archive.writestr(name, content.encode("utf-8"))
+My focus is on turning raw data into reliable products, automating infrastructure, and integrating machine learning into reproducible, observable systems. I am especially interested in data governance, predictive infrastructure, AI-assisted operations and the engineering behind autonomous agents.
 
-with ZipFile(output) as archive:
-    assert archive.testzip() is None
-    assert set(archive.namelist()) == set(files)
+**Open to a six-month final-year internship (PFE) starting in February 2027** in Data Engineering, DevOps, MLOps or AI Engineering.
 
-print(f"Created {output.resolve()}")
+## ✦ Engineering focus
+
+<table>
+  <tr>
+    <td width="50%" valign="top"><b>01 / Data Engineering</b><br>Distributed processing, lakehouse architectures, data quality, orchestration and governance.</td>
+    <td width="50%" valign="top"><b>02 / DevOps &amp; Platform Engineering</b><br>Infrastructure as code, Kubernetes, CI/CD, GitOps, security and observability.</td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top"><b>03 / MLOps &amp; AIOps</b><br>Reproducible experimentation, model lifecycle, workload forecasting and intelligent automation.</td>
+    <td width="50%" valign="top"><b>04 / AI &amp; Agentic Systems</b><br>Exploring LLMs, agent workflows, tool use, RAG and human-in-the-loop decision systems.</td>
+  </tr>
+</table>
+
+---
+
+## ✦ Technology stack
+
+Tools I work with and technologies I am actively exploring.
+
+<table>
+  <tr>
+    <td width="210"><b>Programming &amp; APIs</b></td>
+    <td><img src="./assets/icons/python.svg" width="39" height="39" alt="Python" title="Python"> &nbsp; <img src="./assets/icons/java.svg" width="39" height="39" alt="Java" title="Java"> &nbsp; <img src="./assets/icons/c.svg" width="39" height="39" alt="C" title="C"> &nbsp; <img src="./assets/icons/sql.svg" width="39" height="39" alt="SQL" title="SQL"> &nbsp; <img src="./assets/icons/fastapi.svg" width="39" height="39" alt="FastAPI" title="FastAPI"> &nbsp; <img src="./assets/icons/bash.svg" width="39" height="39" alt="Bash" title="Bash"><br><sub>Python · Java · C · SQL · FastAPI · Bash</sub></td>
+  </tr>
+  <tr>
+    <td width="210"><b>Data Engineering</b></td>
+    <td><img src="./assets/icons/spark.svg" width="39" height="39" alt="Spark" title="Spark"> &nbsp; <img src="./assets/icons/hadoop.svg" width="39" height="39" alt="Hadoop" title="Hadoop"> &nbsp; <img src="./assets/icons/hive.svg" width="39" height="39" alt="Hive" title="Hive"> &nbsp; <img src="./assets/icons/airflow.svg" width="39" height="39" alt="Airflow" title="Airflow"> &nbsp; <img src="./assets/icons/iceberg.svg" width="39" height="39" alt="Iceberg" title="Iceberg"> &nbsp; <img src="./assets/icons/delta-lake.svg" width="39" height="39" alt="Delta Lake" title="Delta Lake"><br><sub>Spark · Hadoop · Hive · Airflow · Iceberg · Delta Lake</sub></td>
+  </tr>
+  <tr>
+    <td width="210"><b>Storage &amp; Analytics</b></td>
+    <td><img src="./assets/icons/postgresql.svg" width="39" height="39" alt="PostgreSQL" title="PostgreSQL"> &nbsp; <img src="./assets/icons/duckdb.svg" width="39" height="39" alt="DuckDB" title="DuckDB"> &nbsp; <img src="./assets/icons/hbase.svg" width="39" height="39" alt="HBase" title="HBase"> &nbsp; <img src="./assets/icons/pandas.svg" width="39" height="39" alt="Pandas" title="Pandas"> &nbsp; <img src="./assets/icons/jupyter.svg" width="39" height="39" alt="Jupyter" title="Jupyter"> &nbsp; <img src="./assets/icons/superset.svg" width="39" height="39" alt="Superset" title="Superset"><br><sub>PostgreSQL · DuckDB · HBase · Pandas · Jupyter · Superset</sub></td>
+  </tr>
+  <tr>
+    <td width="210"><b>DevOps &amp; GitOps</b></td>
+    <td><img src="./assets/icons/docker.svg" width="39" height="39" alt="Docker" title="Docker"> &nbsp; <img src="./assets/icons/kubernetes.svg" width="39" height="39" alt="Kubernetes" title="Kubernetes"> &nbsp; <img src="./assets/icons/ansible.svg" width="39" height="39" alt="Ansible" title="Ansible"> &nbsp; <img src="./assets/icons/jenkins.svg" width="39" height="39" alt="Jenkins" title="Jenkins"> &nbsp; <img src="./assets/icons/github-actions.svg" width="39" height="39" alt="GitHub Actions" title="GitHub Actions"> &nbsp; <img src="./assets/icons/argocd.svg" width="39" height="39" alt="Argo CD" title="Argo CD"><br><sub>Docker · Kubernetes · Ansible · Jenkins · GitHub Actions · Argo CD</sub></td>
+  </tr>
+  <tr>
+    <td width="210"><b>ML &amp; MLOps</b></td>
+    <td><img src="./assets/icons/scikit-learn.svg" width="39" height="39" alt="scikit-learn" title="scikit-learn"> &nbsp; <img src="./assets/icons/mlflow.svg" width="39" height="39" alt="MLflow" title="MLflow"> &nbsp; <img src="./assets/icons/dvc.svg" width="39" height="39" alt="DVC" title="DVC"> &nbsp; <img src="./assets/icons/opencv.svg" width="39" height="39" alt="OpenCV" title="OpenCV"> &nbsp; <img src="./assets/icons/yolo.svg" width="39" height="39" alt="YOLO" title="YOLO"> &nbsp; <img src="./assets/icons/streamlit.svg" width="39" height="39" alt="Streamlit" title="Streamlit"><br><sub>scikit-learn · MLflow · DVC · OpenCV · YOLO · Streamlit</sub></td>
+  </tr>
+  <tr>
+    <td width="210"><b>Systems &amp; Observability</b></td>
+    <td><img src="./assets/icons/linux.svg" width="39" height="39" alt="Linux" title="Linux"> &nbsp; <img src="./assets/icons/git.svg" width="39" height="39" alt="Git" title="Git"> &nbsp; <img src="./assets/icons/prometheus.svg" width="39" height="39" alt="Prometheus" title="Prometheus"> &nbsp; <img src="./assets/icons/grafana.svg" width="39" height="39" alt="Grafana" title="Grafana"> &nbsp; <img src="./assets/icons/vagrant.svg" width="39" height="39" alt="Vagrant" title="Vagrant"> &nbsp; <img src="./assets/icons/haproxy.svg" width="39" height="39" alt="HAProxy" title="HAProxy"><br><sub>Linux · Git · Prometheus · Grafana · Vagrant · HAProxy</sub></td>
+  </tr>
+  <tr>
+    <td width="210"><b>AI &amp; Agentic AI — exploring</b></td>
+    <td><img src="./assets/icons/langchain.svg" width="39" height="39" alt="LangChain" title="LangChain"> &nbsp; <img src="./assets/icons/langgraph.svg" width="39" height="39" alt="LangGraph" title="LangGraph"> &nbsp; <img src="./assets/icons/huggingface.svg" width="39" height="39" alt="Hugging Face" title="Hugging Face"><br><sub>LangChain · LangGraph · Hugging Face</sub></td>
+  </tr>
+</table>
+
+---
+
+## ✦ Selected projects
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <sub><b>MLOPS · AIOPS</b></sub><br>
+      <a href="https://github.com/medaminesalhi/Kubescale-AI"><b>KubeScale AI</b></a><br>
+      Predictive Kubernetes autoscaling using workload forecasting, reproducible ML pipelines and infrastructure monitoring.<br><br>
+      <sub>Kubernetes · Python · DVC · Prometheus · Ansible</sub>
+    </td>
+    <td width="50%" valign="top">
+      <sub><b>PLATFORM ENGINEERING</b></sub><br>
+      <a href="https://github.com/medaminesalhi/Piximind-DevOps-Platform"><b>Piximind DevOps Platform</b></a><br>
+      AI-enabled platform for application deployment, infrastructure management, CI/CD and Kubernetes orchestration.<br><br>
+      <sub>DevOps · Kubernetes · CI/CD · AI</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <sub><b>DEVSECOPS</b></sub><br>
+      <a href="https://github.com/medaminesalhi/DevSecOps-Platform"><b>DevSecOps Platform</b></a><br>
+      Cloud-native delivery platform with automated security scanning, artifact management and full-stack observability.<br><br>
+      <sub>Kubernetes · Jenkins · Ansible · Prometheus · Grafana</sub>
+    </td>
+    <td width="50%" valign="top">
+      <sub><b>DATA ENGINEERING</b></sub><br>
+      <a href="https://github.com/medaminesalhi/Data_Lakehouse_medical"><b>Medical Data Lakehouse</b></a><br>
+      Healthcare analytics lakehouse with incremental ingestion, medallion architecture and data quality checks.<br><br>
+      <sub>Spark · Iceberg · Airflow · RustFS · Docker</sub>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <sub><b>DISTRIBUTED SYSTEMS</b></sub><br>
+      <a href="https://github.com/medaminesalhi/Big-Data-Analytics-Architecture-Lab"><b>Big Data Analytics Architecture Lab</b></a><br>
+      Automated distributed data platform for storage, resource management and analytical workloads.<br><br>
+      <sub>Hadoop · HDFS · YARN · Hive · HBase · ZooKeeper</sub>
+    </td>
+    <td width="50%" valign="top">
+      <sub><b>APPLIED AI · COMPUTER VISION</b></sub><br>
+      <a href="https://github.com/medaminesalhi/RetailLens-AI"><b>RetailLens AI</b></a><br>
+      Retail visual analytics using object detection, multilingual OCR and image/video processing.<br><br>
+      <sub>YOLOv8 · OCR · Computer Vision</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center"><a href="https://github.com/medaminesalhi?tab=repositories"><b>Explore all my repositories →</b></a></p>
+
+---
+
+## ✦ GitHub activity
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
+    <img src="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=285cc0&amp;text_color=263c57&amp;icon_color=285cc0" height="165" alt="GitHub statistics">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=medaminesalhi&amp;layout=compact&amp;langs_count=7&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
+    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=medaminesalhi&amp;layout=compact&amp;langs_count=7&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=285cc0&amp;text_color=263c57&amp;icon_color=285cc0" height="165" alt="Most used languages in public repositories">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=medaminesalhi&amp;theme=transparent&amp;hide_border=true&amp;ring=60D8CC&amp;fire=79A9FF&amp;currStreakLabel=79A9FF&amp;currStreakNum=DBE8F8&amp;sideNums=DBE8F8&amp;sideLabels=A7BDD7&amp;dates=A7BDD7">
+    <img src="https://streak-stats.demolab.com?user=medaminesalhi&amp;theme=transparent&amp;hide_border=true&amp;ring=087F85&amp;fire=285CC0&amp;currStreakLabel=285CC0&amp;currStreakNum=263C57&amp;sideNums=263C57&amp;sideLabels=4A607B&amp;dates=4A607B" alt="GitHub contribution streak">
+  </picture>
+</p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=medaminesalhi&amp;theme=github-compact&amp;hide_border=true&amp;bg_color=0d1117&amp;color=79a9ff&amp;line=60d8cc&amp;point=79a9ff&amp;area=true">
+    <img src="https://github-readme-activity-graph.vercel.app/graph?username=medaminesalhi&amp;hide_border=true&amp;bg_color=ffffff&amp;color=285cc0&amp;line=087f85&amp;point=285cc0&amp;area=true" width="100%" alt="Contribution activity graph">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/medaminesalhi?tab=repositories">Repositories</a> ·
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Amedaminesalhi">Pull requests</a> ·
+  <a href="https://github.com/pulls?q=is%3Apr+reviewed-by%3Amedaminesalhi">Code reviews</a>
+</p>
+
+---
+
+<p align="center"><b>Let's connect and build something meaningful.</b><br>
+<a href="mailto:salhiamine.contact@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/mohamed-amine-salhi-429a52248/">LinkedIn</a></p>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
+    <img src="./assets/footer-light.svg" width="100%" alt="Build with purpose. Keep learning.">
+  </picture>
+</p>

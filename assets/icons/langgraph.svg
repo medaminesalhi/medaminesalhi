@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 256 256" fill="none" id="t2">
+<style>
+#t2 rect{fill:#242938}
+#t2 .mono{fill:#F4F2ED}
+#t2 .lbl{fill:#FFFFFF}
+  #t2 .lg{fill:#7FC8FF}
+@media (prefers-color-scheme: light){
+  #t2 rect{fill:#F4F2ED}
+  #t2 .mono{fill:#131313}
+  #t2 .lbl{fill:#231F20}
+  #t2 .lg{fill:#1C3C3C}
+}
+</style>
+<rect width="256" height="256" rx="60"/>
+<g class="lg" transform="translate(48.8 6.8) scale(6.6)"><path d="M5 19H10A5 5 0 115 14ZM19 14A5 5 0 1114 19H19ZM10 5A5 5 0 105 10V5ZM19 5V10A5 5 0 1014 5Z"/></g>
+<text class="lbl" x="128" y="212" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="700">LangGraph</text>
+</svg>
+	
