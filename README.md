@@ -1,57 +1,143 @@
-<p align="center">
-  <img width="100%" src="https://capsule-render.vercel.app/api?type=rounded&amp;color=0:102447,100:245CC4&amp;height=155&amp;text=Mohamed%20Amine%20Salhi&amp;fontColor=FFFFFF&amp;fontSize=42&amp;fontAlignY=47&amp;desc=DATA%20ENGINEERING%20%20%C2%B7%20%20DEVOPS%20%20%C2%B7%20%20MLOPS%20%20%C2%B7%20%20AGENTIC%20AI&amp;descSize=14&amp;descAlignY=72" alt="Mohamed Amine Salhi — Data Engineering, DevOps, MLOps and Agentic AI">
+from pathlib import Path
+from urllib.parse import quote
+from zipfile import ZipFile, ZIP_DEFLATED
+
+account = "medaminesalhi"
+github = f"https://github.com/{account}"
+linkedin = "https://www.linkedin.com/in/mohamed-amine-salhi-429a52248/"
+email = "salhiamine.contact@gmail.com"
+
+
+def banner(background, grid, title, subtitle):
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 182">
+  <title>Mohamed Amine Salhi — Data Engineering, DevOps, MLOps and Agentic AI</title>
+  <defs>
+    <pattern id="grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M28 0H0V28" fill="none" stroke="{grid}" stroke-width="1"/>
+    </pattern>
+    <clipPath id="frame"><rect x="1" y="1" width="958" height="180" rx="14"/></clipPath>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="960" height="182" fill="{background}"/>
+    <rect width="960" height="182" fill="url(#grid)"/>
+  </g>
+  <rect x="1" y="1" width="958" height="180" rx="14" fill="none" stroke="{grid}"/>
+  <g text-anchor="middle" font-family="Segoe UI,Arial,sans-serif">
+    <text x="480" y="84" font-size="48" font-weight="700" fill="{title}">Mohamed Amine Salhi</text>
+    <path d="M432 103h96" stroke="{title}" stroke-width="2"/>
+    <text x="480" y="137" font-size="15" letter-spacing="2" fill="{subtitle}">DATA ENGINEERING · DEVOPS · MLOPS · AGENTIC AI</text>
+  </g>
+</svg>"""
+
+
+def badge(name, color, logo=None):
+    url = f"https://img.shields.io/badge/{quote(name, safe='')}-{color}?style=flat-square"
+    if logo:
+        url += f"&logo={logo}&logoColor=white"
+    return f"![{name}]({url})"
+
+
+stack = {
+    "Languages & analysis": [
+        ("Python", "3776AB", "python"), ("SQL", "334155"),
+        ("pandas", "150458", "pandas"), ("Jupyter", "A94914", "jupyter"),
+    ],
+    "Data engineering": [
+        ("PySpark", "A44413", "apachespark"), ("Airflow", "14758A", "apacheairflow"),
+        ("DuckDB", "363636", "duckdb"), ("Hadoop", "17647D", "apachehadoop"),
+    ],
+    "Lakehouse & storage": [
+        ("Apache Iceberg", "246484"), ("Delta Lake", "075985"),
+        ("Parquet", "216E78"), ("PostgreSQL", "4169A1", "postgresql"),
+    ],
+    "DevOps & infrastructure": [
+        ("Docker", "1469AA", "docker"), ("Kubernetes", "326CE5", "kubernetes"),
+        ("Ansible", "252525", "ansible"), ("Vagrant", "1858CA", "vagrant"),
+    ],
+    "MLOps & observability": [
+        ("DVC", "6547A5", "dvc"), ("MLflow", "176599", "mlflow"),
+        ("Prometheus", "B83A27", "prometheus"), ("Grafana", "984700", "grafana"),
+    ],
+}
+
+rows = "\n".join(
+    f"| **{area}** | {' '.join(badge(*tool) for tool in tools)} |"
+    for area, tools in stack.items()
+)
+
+readme = f"""<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/banner-dark.svg">
+    <img src="./assets/banner-light.svg" width="100%" alt="Mohamed Amine Salhi · Data Engineering · DevOps · MLOps · Agentic AI">
+  </picture>
 </p>
 
 <p align="center">
-  <img src="https://komarev.com/ghpvc/?username=medaminesalhi&amp;label=Profile%20views&amp;color=245CC4&amp;style=flat-square" alt="Profile views">
+  <img src="https://komarev.com/ghpvc/?username={account}&amp;label=Profile%20views&amp;color=2457C5&amp;style=flat-square" alt="Profile views">
 </p>
 
-## About me
+## ✦ About me
 
-I’m a final-year **Data Engineering** student at the **Faculté des Sciences de Sfax, Université de Sfax**, in Tunisia. I build data pipelines and the infrastructure they run on. My projects range from reconciling quarterly drug safety reports into a single case history to studying how far ahead Kubernetes needs to see a demand spike to scale in time.
+I’m a final-year **Data Engineering** student at the **Faculté des Sciences de Sfax, Université de Sfax**, in Tunisia. I build pipelines for data that changes over time. In my healthcare projects, that means tracing a curated record back to its source and deciding which version of a case to keep when a new quarterly report arrives.
 
-My work spans **DevOps** and **MLOps**, especially infrastructure automation, observability, and reproducible forecasting experiments. In **agentic AI**, I’m interested in a specific governance problem: how can an agent explain why a data access request should be approved, while leaving the decision with the person responsible?
+I also work on **DevOps and MLOps**. I use Ansible to reproduce infrastructure and workload traces to study when Kubernetes needs more capacity. My interest in **agentic AI** is data governance: I’m exploring how an agent could recommend access based on policy, explain its reasoning, and leave approval with the data owner.
 
-**Open to a six-month final-year engineering internship (PFE) starting in February 2027**, with a focus on data engineering, DevOps, or MLOps.
+**I’m seeking a six-month final-year internship (PFE) starting in February 2027**, focused on data engineering, DevOps, or MLOps.
 
-[![Email Mohamed Amine](https://img.shields.io/badge/Email-Contact%20me-245CC4?style=flat-square&logo=gmail&logoColor=white)](mailto:salhiamine.contact@gmail.com)
-[![LinkedIn profile](https://img.shields.io/badge/LinkedIn-Mohamed%20Amine%20Salhi-0A66C2?style=flat-square)](https://www.linkedin.com/in/mohamed-amine-salhi-429a52248/)
+[{badge("Email", "31547B", "gmail")}](mailto:{email})
+[{badge("LinkedIn", "0A66C2")}]({linkedin})
 
-## Technology stack
+## ✦ Technology stack
 
 | Area | Technologies |
 | :--- | :--- |
-| **Languages & analysis** | ![Python](https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white) ![SQL](https://img.shields.io/badge/SQL-334155?style=flat-square) ![pandas](https://img.shields.io/badge/pandas-150458?style=flat-square&logo=pandas&logoColor=white) ![Jupyter](https://img.shields.io/badge/Jupyter-F37626?style=flat-square&logo=jupyter&logoColor=white) |
-| **Data engineering** | ![PySpark](https://img.shields.io/badge/PySpark-B45309?style=flat-square&logo=apachespark&logoColor=white) ![Airflow](https://img.shields.io/badge/Airflow-017CEE?style=flat-square&logo=apacheairflow&logoColor=white) ![DuckDB](https://img.shields.io/badge/DuckDB-292929?style=flat-square&logo=duckdb&logoColor=FFF000) ![Hadoop](https://img.shields.io/badge/Hadoop-155E75?style=flat-square&logo=apachehadoop&logoColor=white) |
-| **Storage & lakehouse** | ![Apache Iceberg](https://img.shields.io/badge/Apache%20Iceberg-175D82?style=flat-square) ![Delta Lake](https://img.shields.io/badge/Delta%20Lake-075985?style=flat-square) ![Parquet](https://img.shields.io/badge/Parquet-216E78?style=flat-square) ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white) |
-| **DevOps & infrastructure** | ![Docker](https://img.shields.io/badge/Docker-1469AA?style=flat-square&logo=docker&logoColor=white) ![Kubernetes](https://img.shields.io/badge/Kubernetes-326CE5?style=flat-square&logo=kubernetes&logoColor=white) ![Ansible](https://img.shields.io/badge/Ansible-252525?style=flat-square&logo=ansible&logoColor=white) ![Vagrant](https://img.shields.io/badge/Vagrant-1868F2?style=flat-square&logo=vagrant&logoColor=white) |
-| **MLOps & observability** | ![DVC](https://img.shields.io/badge/DVC-6547A5?style=flat-square&logo=dvc&logoColor=white) ![MLflow](https://img.shields.io/badge/MLflow-176599?style=flat-square&logo=mlflow&logoColor=white) ![Prometheus](https://img.shields.io/badge/Prometheus-B83A27?style=flat-square&logo=prometheus&logoColor=white) ![Grafana](https://img.shields.io/badge/Grafana-984700?style=flat-square&logo=grafana&logoColor=white) |
+{rows}
 
-## Selected projects
+## ✦ Selected projects
 
-### MediGovern AI · Data governance
+### MediGovern AI · Data quality and governance
 
-A drug safety case can appear in multiple quarterly FDA releases. I built a Delta Lake pipeline that preserves the report history and maintains a current view with one record per case. Across three quarterly loads, it consolidated **1.17 million cases**. YAML data contracts also surfaced drug records with no matching case report.
+A drug safety case can appear in more than one quarterly FDA release. I built a Delta Lake pipeline that preserves report history and maintains one current record per case. Across three quarterly loads, it consolidated **1.17 million cases**. Data quality checks also flagged drug records without a matching case report.
 
-**Built with** `Python` · `Delta Lake` · `DuckDB` · `PyArrow` · `SeaweedFS`
+`Python` · `Delta Lake` · `DuckDB` · `PyArrow` · `SeaweedFS`
 
-### [KubeScale AI](https://github.com/medaminesalhi/Kubescale-AI) · Predictive Kubernetes autoscaling
+### [Medical Data Lakehouse]({github}/Data_Lakehouse_medical) · Healthcare analytics
 
-Can a CPU forecast give Kubernetes enough time to start another pod before demand peaks? I use Bitbrains and Alibaba workload traces to study that question. I evaluate underprediction during spikes separately from average error because a forecast can look accurate overall and still miss the moments that matter for scaling.
+I combined synthetic patient, encounter, and observation records from PostgreSQL, CSV, and JSONL. Airflow coordinates incremental loads, while PySpark validates the incoming data and writes Iceberg tables for SQL analysis.
 
-**Built with** `Python` · `Kubernetes` · `DVC` · `Prometheus` · `Ansible`
+`PySpark` · `Apache Iceberg` · `Airflow` · `PostgreSQL` · `Docker`
 
-### [Medical Data Lakehouse](https://github.com/medaminesalhi/Data_Lakehouse_medical) · Healthcare analytics
+### [KubeScale AI]({github}/Kubescale-AI) · Predictive autoscaling
 
-I brought synthetic patient, encounter, and observation records from PostgreSQL, CSV, and JSONL into one lakehouse. Airflow coordinates incremental loads, and PySpark validates and transforms the records into Iceberg tables for SQL analysis.
+Can a CPU forecast give Kubernetes enough time to start a pod before demand peaks? I use Bitbrains and Alibaba workload traces to investigate that question. I measure underprediction during peaks separately because average error can hide the spikes that matter for scaling.
 
-**Built with** `PySpark` · `Apache Iceberg` · `Airflow` · `PostgreSQL` · `Docker`
+`Python` · `Kubernetes` · `DVC` · `Prometheus` · `Ansible`
 
 ### Infrastructure labs
 
-| Repository | What you’ll find |
+| Project | What to explore |
 | :--- | :--- |
-| [Big Data Analytics Architecture Lab](https://github.com/medaminesalhi/Big-Data-Analytics-Architecture-Lab) | Ansible roles for a three-VM Hadoop cluster, with a service map showing how HDFS, YARN, Hive, HBase, and ZooKeeper fit together. |
-| [Secure Multisite Infrastructure](https://github.com/medaminesalhi/secure-multisite-ha-infrastructure) | Two lab networks connected over IPsec. HAProxy and Keepalived provide a shared virtual IP in front of a web application backed by MySQL. |
+| [Big Data Analytics Architecture Lab]({github}/Big-Data-Analytics-Architecture-Lab) | Ansible roles for a three-VM Hadoop cluster and a service map showing how HDFS, YARN, Hive, HBase, and ZooKeeper fit together. |
+| [Secure Multisite Infrastructure]({github}/secure-multisite-ha-infrastructure) | Two lab networks connected over IPsec, with HAProxy and Keepalived sharing a virtual IP in front of a MySQL-backed application. |
 
-[Browse all repositories](https://github.com/medaminesalhi?tab=repositories) · [Pull requests](https://github.com/search?q=is%3Apr+author%3Amedaminesalhi&type=pullrequests) · [Code reviews](https://github.com/search?q=is%3Apr+reviewed-by%3Amedaminesalhi&type=pullrequests)
+---
+
+[Repositories]({github}?tab=repositories) · [Pull requests](https://github.com/search?q=is%3Apr+author%3A{account}&type=pullrequests) · [Code reviews](https://github.com/search?q=is%3Apr+reviewed-by%3A{account}&type=pullrequests)
+"""
+
+output = Path("medaminesalhi-profile.zip")
+files = {
+    "README.md": readme,
+    "assets/banner-light.svg": banner("#FAFCFF", "#DEE7F2", "#2457C5", "#405575"),
+    "assets/banner-dark.svg": banner("#101822", "#253448", "#84AFFF", "#BED0E6"),
+}
+
+with ZipFile(output, "w", compression=ZIP_DEFLATED) as archive:
+    for name, content in files.items():
+        archive.writestr(name, content.encode("utf-8"))
+
+with ZipFile(output) as archive:
+    assert archive.testzip() is None
+    assert set(archive.namelist()) == set(files)
+
+print(f"Created {output.resolve()}")
