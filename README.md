@@ -1,15 +1,13 @@
 <!-- Profile README: upload this Markdown file and the assets directory together. -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
-    <img src="./assets/header-light.svg" width="100%" alt="Mohamed Amine Salhi | Data Engineering · DevOps · MLOps · Agentic AI">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.gif">
+    <img src="./assets/header-light.gif" width="100%" alt="Mohamed Amine Salhi | Data Engineering · DevOps · MLOps · Agentic AI">
   </picture>
 </p>
 
 <p align="center">
   <a href="https://github.com/medaminesalhi"><img src="https://komarev.com/ghpvc/?username=medaminesalhi&amp;label=PROFILE%20VIEWS&amp;color=2878b5&amp;style=flat-square" alt="Profile views"></a>
-  <a href="https://github.com/medaminesalhi?tab=followers"><img src="https://img.shields.io/github/followers/medaminesalhi?style=flat-square&amp;logo=github&amp;label=Followers&amp;color=2878b5" alt="GitHub followers"></a>
-  <a href="https://github.com/medaminesalhi?tab=repositories"><img src="https://img.shields.io/github/stars/medaminesalhi?affiliations=OWNER&amp;style=flat-square&amp;logo=github&amp;label=Stars&amp;color=087f85" alt="GitHub stars"></a>
 </p>
 
 <p align="center">
@@ -135,8 +133,8 @@ Tools I work with and technologies I am actively exploring.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
-    <img src="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=285cc0&amp;text_color=263c57&amp;icon_color=285cc0" height="165" alt="GitHub statistics">
+    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide=stars&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
+    <img src="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide=stars&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=285cc0&amp;text_color=263c57&amp;icon_color=285cc0" height="165" alt="GitHub statistics">
   </picture>
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=medaminesalhi&amp;layout=compact&amp;langs_count=7&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
