@@ -1,8 +1,8 @@
 <!-- Profile README: upload this Markdown file and the assets directory together. -->
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.gif">
-    <img src="./assets/header-light.gif" width="100%" alt="Mohamed Amine Salhi | Data Engineering · DevOps · MLOps · Agentic AI">
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/header-dark.svg">
+    <img src="./assets/header-light.svg" width="100%" alt="Mohamed Amine Salhi | Data Engineering · DevOps · MLOps · Agentic AI">
   </picture>
 </p>
 
@@ -133,33 +133,16 @@ Tools I work with and technologies I am actively exploring.
 
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide=stars&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
-    <img src="https://github-readme-stats.vercel.app/api?username=medaminesalhi&amp;show_icons=true&amp;hide=stars&amp;hide_rank=true&amp;custom_title=GitHub%20Overview&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=285cc0&amp;text_color=263c57&amp;icon_color=285cc0" height="165" alt="GitHub statistics">
-  </picture>
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-stats.vercel.app/api/top-langs/?username=medaminesalhi&amp;layout=compact&amp;langs_count=7&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=79a9ff&amp;text_color=dbe8f8&amp;icon_color=79a9ff">
-    <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=medaminesalhi&amp;layout=compact&amp;langs_count=7&amp;hide_border=true&amp;bg_color=00000000&amp;title_color=285cc0&amp;text_color=263c57&amp;icon_color=285cc0" height="165" alt="Most used languages in public repositories">
-  </picture>
-</p>
-
-<p align="center">
-  <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://streak-stats.demolab.com?user=medaminesalhi&amp;theme=transparent&amp;hide_border=true&amp;ring=60D8CC&amp;fire=79A9FF&amp;currStreakLabel=79A9FF&amp;currStreakNum=DBE8F8&amp;sideNums=DBE8F8&amp;sideLabels=A7BDD7&amp;dates=A7BDD7">
     <img src="https://streak-stats.demolab.com?user=medaminesalhi&amp;theme=transparent&amp;hide_border=true&amp;ring=087F85&amp;fire=285CC0&amp;currStreakLabel=285CC0&amp;currStreakNum=263C57&amp;sideNums=263C57&amp;sideLabels=4A607B&amp;dates=4A607B" alt="GitHub contribution streak">
   </picture>
 </p>
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github-readme-activity-graph.vercel.app/graph?username=medaminesalhi&amp;theme=github-compact&amp;hide_border=true&amp;bg_color=0d1117&amp;color=79a9ff&amp;line=60d8cc&amp;point=79a9ff&amp;area=true">
-    <img src="https://github-readme-activity-graph.vercel.app/graph?username=medaminesalhi&amp;hide_border=true&amp;bg_color=ffffff&amp;color=285cc0&amp;line=087f85&amp;point=285cc0&amp;area=true" width="100%" alt="Contribution activity graph">
-  </picture>
-</p>
-
-<p align="center">
-  <a href="https://github.com/medaminesalhi?tab=repositories">Repositories</a> ·
-  <a href="https://github.com/pulls?q=is%3Apr+author%3Amedaminesalhi">Pull requests</a> ·
-  <a href="https://github.com/pulls?q=is%3Apr+reviewed-by%3Amedaminesalhi">Code reviews</a>
+  <a href="https://github.com/medaminesalhi?tab=repositories"><b>Repositories</b></a> ·
+  <a href="https://github.com/medaminesalhi?tab=overview"><b>Contributions</b></a> ·
+  <a href="https://github.com/pulls?q=is%3Apr+author%3Amedaminesalhi"><b>Pull requests</b></a> ·
+  <a href="https://github.com/pulls?q=is%3Apr+reviewed-by%3Amedaminesalhi"><b>Code reviews</b></a>
 </p>
 
 ---
@@ -167,9 +150,3 @@ Tools I work with and technologies I am actively exploring.
 <p align="center"><b>Let's connect and build something meaningful.</b><br>
 <a href="mailto:salhiamine.contact@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/mohamed-amine-salhi-429a52248/">LinkedIn</a></p>
 
-<p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="./assets/footer-dark.svg">
-    <img src="./assets/footer-light.svg" width="100%" alt="Build with purpose. Keep learning.">
-  </picture>
-</p>
