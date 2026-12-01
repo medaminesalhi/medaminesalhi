@@ -71,7 +71,7 @@ Tools I work with and technologies I am actively exploring.
     <td><img src="./assets/icons/linux.svg" width="39" height="39" alt="Linux" title="Linux"> &nbsp; <img src="./assets/icons/git.svg" width="39" height="39" alt="Git" title="Git"> &nbsp; <img src="./assets/icons/prometheus.svg" width="39" height="39" alt="Prometheus" title="Prometheus"> &nbsp; <img src="./assets/icons/grafana.svg" width="39" height="39" alt="Grafana" title="Grafana"> &nbsp; <img src="./assets/icons/vagrant.svg" width="39" height="39" alt="Vagrant" title="Vagrant"> &nbsp; <img src="./assets/icons/haproxy.svg" width="39" height="39" alt="HAProxy" title="HAProxy"><br><sub>Linux · Git · Prometheus · Grafana · Vagrant · HAProxy</sub></td>
   </tr>
   <tr>
-    <td width="210"><b>AI &amp; Agentic AI — exploring</b></td>
+    <td width="210"><b>AI &amp; Agentic AI </b></td>
     <td><img src="./assets/icons/langchain.svg" width="39" height="39" alt="LangChain" title="LangChain"> &nbsp; <img src="./assets/icons/langgraph.svg" width="39" height="39" alt="LangGraph" title="LangGraph"> &nbsp; <img src="./assets/icons/huggingface.svg" width="39" height="39" alt="Hugging Face" title="Hugging Face"><br><sub>LangChain · LangGraph · Hugging Face</sub></td>
   </tr>
 </table>
